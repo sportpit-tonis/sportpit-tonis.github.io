@@ -1,0 +1,1070 @@
+<!DOCTYPE html> 
+<html lang=»ru»> 
+<head> 
+    <meta charset=»UTF-8»> 
+    <meta name=»viewport» content=»width=device-width, initial-scale=1.0»> 
+    <title>IRON FUEL — Магазин спортивного питания</title> 
+    <style> 
+        :root { 
+            --bg-dark: #0f1115; 
+            --bg-card: #181b22; 
+            --bg-hover: #222630; 
+            --accent: #ff4d00; 
+            --accent-hover: #e04400; 
+            --text-main: #ffffff; 
+            --text-muted: #9ca3af; 
+            --border: #2a2f3a; 
+            --success: #10b981; 
+        } 
+ 
+• { 
+            Box-sizing: border-box; 
+            Margin: 0; 
+            Padding: 0; 
+            Font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        } 
+ 
+        Body { 
+            Background-color: var(--bg-dark); 
+            Color: var(--text-main); 
+            Line-height: 1.6; 
+        } 
+ 
+        /* Header */ 
+        Header { 
+            Background-color: rgba(15, 17, 21, 0.95); 
+            Backdrop-filter: blur(10px); 
+            Border-bottom: 1px solid var(--border); 
+            Position: sticky; 
+            Top: 0; 
+            z-index: 100; 
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        } 
+ 
+        .logo { 
+            Font-size: 26px; 
+            Font-weight: 900; 
+            Letter-spacing: 1px; 
+            Color: var(--text-main); 
+            Text-decoration: none; 
+            Display: flex; 
+            Align-items: center; 
+            Gap: 8px; 
+        } 
+ 
+        .logo span { 
+            Color: var(--accent); 
+        } 
+ 
+        Nav { 
+            Display: flex; 
+            Gap: 25px; 
+            Align-items: center; 
+        } 
+ 
+        Nav a { 
+            Color: var(--text-muted); 
+            Text-decoration: none; 
+            Font-weight: 500; 
+            Transition: 0.2s; 
+        } 
+ 
+        Nav a:hover { 
+            Color: var(--text-main); 
+        } 
+ 
+        .header-actions { 
+            Display: flex; 
+            Gap: 15px; 
+            Align-items: center; 
+        } 
+ 
+        .btn { 
+            Background-color: var(--accent); 
+            Color: white; 
+            Border: none; 
+            Padding: 10px 20px; 
+            Border-radius: 8px; 
+            Font-weight: 600; 
+            Cursor: pointer; 
+            Transition: 0.2s; 
+            Display: inline-flex; 
+            Align-items: center; 
+            Gap: 8px; 
+            Font-size: 14px; 
+        } 
+ 
+        .btn:hover { 
+            Background-color: var(--accent-hover); 
+            Transform: translateY(-1px); 
+        } 
+ 
+        .btn-outline { 
+            Background-color: transparent; 
+            Border: 1px solid var(--border); 
+            Color: var(--text-main); 
+        } 
+ 
+        .btn-outline:hover { 
+            Background-color: var(--bg-hover); 
+        } 
+ 
+        .cart-badge { 
+            Background: white; 
+            Color: var(--accent); 
+            Border-radius: 50%; 
+            Padding: 2px 7px; 
+            Font-size: 12px; 
+            Font-weight: 800; 
+        } 
+ 
+        /* Hero Banner */ 
+        .hero { 
+            Background: linear-gradient(135deg, rgba(15,17,21,0.9), rgba(255,77,0,0.15)), 
+url('https://images.unsplash.com/photo-1534438327276
+14e5300c3a48?auto=format&fit=crop&w=1600&q=80') center/cover; 
+            Padding: 90px 5%; 
+            Text-align: center; 
+            Border-bottom: 1px solid var(--border); 
+        } 
+ 
+        .hero h1 { 
+            Font-size: 48px; 
+            Font-weight: 900; 
+            Margin-bottom: 15px; 
+            Text-transform: uppercase; 
+        } 
+ 
+        .hero p { 
+            Color: var(--text-muted); 
+            Font-size: 18px; 
+            Max-width: 650px; 
+            Margin: 0 auto 30px; 
+        } 
+ 
+        /* Filters */ 
+        .container { 
+            Max-width: 1300px; 
+            Margin: 0 auto; 
+            Padding: 50px 5%; 
+        } 
+ 
+        .section-header { 
+            Display: flex; 
+            Justify-content: space-between; 
+            Align-items: center; 
+            Flex-wrap: wrap; 
+            Gap: 20px; 
+            Margin-bottom: 35px; 
+        } 
+ 
+        .categories { 
+            Display: flex; 
+            Gap: 10px; 
+            Flex-wrap: wrap; 
+        } 
+ 
+        .cat-btn { 
+            Background: var(--bg-card); 
+            Border: 1px solid var(--border); 
+            Color: var(--text-muted); 
+            Padding: 8px 18px; 
+            Border-radius: 20px; 
+            Cursor: pointer; 
+            Transition: 0.2s; 
+        } 
+ 
+        .cat-btn.active, .cat-btn:hover { 
+            Background: var(--accent); 
+            Color: white; 
+            Border-color: var(--accent); 
+        } 
+ 
+        /* Products Grid */ 
+        .products-grid { 
+            Display: grid; 
+            Grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            Gap: 25px; 
+        } 
+ 
+        .product-card { 
+            Background: var(--bg-card); 
+            Border: 1px solid var(--border); 
+            Border-radius: 14px; 
+            Overflow: hidden; 
+            Display: flex; 
+            Flex-direction: column; 
+            Transition: 0.3s; 
+        } 
+ 
+        .product-card:hover { 
+            Transform: translateY(-5px); 
+            Border-color: var(--accent); 
+            Box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+        } 
+ 
+        .product-img { 
+            Height: 220px; 
+            Background: #222630; 
+            Display: flex; 
+            Align-items: center; 
+            Justify-content: center; 
+            Position: relative; 
+            Overflow: hidden; 
+        } 
+ 
+        .product-img img { 
+            Width: 100%; 
+            Height: 100%; 
+            Object-fit: cover; 
+        } 
+ 
+        .product-tag { 
+            Position: absolute; 
+            Top: 12px; 
+            Left: 12px; 
+            Background: var(--accent); 
+            Color: white; 
+            Font-size: 11px; 
+            Font-weight: 700; 
+            Padding: 4px 10px; 
+            Border-radius: 6px; 
+            Text-transform: uppercase; 
+        } 
+ 
+        .product-info { 
+            Padding: 20px; 
+            Display: flex; 
+            Flex-direction: column; 
+            Flex-grow: 1; 
+        } 
+ 
+        .product-cat { 
+            Font-size: 12px; 
+            Color: var(--accent); 
+            Text-transform: uppercase; 
+            Font-weight: 700; 
+            Margin-bottom: 5px; 
+        } 
+ 
+        .product-title { 
+            Font-size: 18px; 
+            Font-weight: 700; 
+            Margin-bottom: 8px; 
+        } 
+ 
+        .product-desc { 
+            Font-size: 13px; 
+            Color: var(--text-muted); 
+            Margin-bottom: 20px; 
+            Flex-grow: 1; 
+        } 
+ 
+        .product-bottom { 
+            Display: flex; 
+            Justify-content: space-between; 
+            Align-items: center; 
+            Border-top: 1px solid var(--border); 
+            Padding-top: 15px; 
+        } 
+ 
+        .product-price { 
+            Font-size: 22px; 
+            Font-weight: 800; 
+        } 
+ 
+        /* Modals */ 
+        .modal-overlay { 
+            Position: fixed; 
+            Inset: 0; 
+            Background: rgba(0, 0, 0, 0.8); 
+            Backdrop-filter: blur(5px); 
+            Display: none; 
+            Justify-content: center; 
+            Align-items: center; 
+            z-index: 1000; 
+            padding: 20px; 
+        } 
+ 
+        .modal-overlay.active { 
+            Display: flex; 
+        } 
+ 
+        .modal { 
+            Background: var(--bg-card); 
+            Border: 1px solid var(--border); 
+            Border-radius: 16px; 
+            Width: 100%; 
+            Max-width: 500px; 
+            Max-height: 90vh; 
+            Overflow-y: auto; 
+            Padding: 30px; 
+            Position: relative; 
+        } 
+ 
+        .modal-close { 
+            Position: absolute; 
+            Top: 20px; 
+            Right: 20px; 
+            Background: none; 
+            Border: none; 
+            Color: var(--text-muted); 
+            Font-size: 24px; 
+            Cursor: pointer; 
+        } 
+ 
+        .modal h2 { 
+            Margin-bottom: 20px; 
+            Font-size: 24px; 
+        } 
+ 
+        /* Forms */ 
+        .form-group { 
+            Margin-bottom: 18px; 
+        } 
+ 
+        .form-group label { 
+            Display: block; 
+            Margin-bottom: 6px; 
+            Font-size: 14px; 
+            Color: var(--text-muted); 
+        } 
+ 
+        .form-control { 
+            Width: 100%; 
+            Padding: 12px 15px; 
+            Background: var(--bg-dark); 
+            Border: 1px solid var(--border); 
+            Border-radius: 8px; 
+            Color: white; 
+            Font-size: 15px; 
+        } 
+ 
+        .form-control:focus { 
+            Outline: none; 
+            Border-color: var(--accent); 
+        } 
+ 
+        /* Cart Items */ 
+        .cart-item { 
+            Display: flex; 
+            Justify-content: space-between; 
+            Align-items: center; 
+            Padding: 12px 0; 
+            Border-bottom: 1px solid var(--border); 
+        } 
+ 
+        .cart-item-info h4 { 
+            Font-size: 15px; 
+        } 
+ 
+        .cart-item-info span { 
+            Font-size: 13px; 
+            Color: var(--text-muted); 
+        } 
+ 
+        .qty-controls { 
+            Display: flex; 
+            Align-items: center; 
+            Gap: 10px; 
+        } 
+ 
+        .qty-btn { 
+            Background: var(--bg-dark); 
+            Border: 1px solid var(--border); 
+            Color: white; 
+            Width: 28px; 
+            Height: 28px; 
+            Border-radius: 6px; 
+            Cursor: pointer; 
+        } 
+ 
+        /* Payment Box */ 
+        .payment-methods { 
+            Display: flex; 
+            Flex-direction: column; 
+            Gap: 12px; 
+            Margin: 20px 0; 
+        } 
+ 
+        .pay-option { 
+            Background: var(--bg-dark); 
+            Border: 1px solid var(--border); 
+            Padding: 15px; 
+            Border-radius: 10px; 
+            Cursor: pointer; 
+            Transition: 0.2s; 
+        } 
+ 
+        .pay-option.selected { 
+            Border-color: var(--accent); 
+            Background: rgba(255, 77, 0, 0.08); 
+        } 
+ 
+        .card-copy-box { 
+            Background: #12141a; 
+            Border: 1px dashed var(--accent); 
+            Padding: 15px; 
+            Border-radius: 8px; 
+            Margin-top: 12px; 
+            Display: flex; 
+            Justify-content: space-between; 
+            Align-items: center; 
+        } 
+ 
+        .card-number { 
+            Font-family: monospace; 
+            Font-size: 17px; 
+            Font-weight: 700; 
+            Letter-spacing: 1px; 
+        } 
+ 
+        .bank-links { 
+            Display: grid; 
+            Grid-template-columns: 1fr 1fr; 
+            Gap: 10px; 
+            Margin-top: 12px; 
+        } 
+ 
+        .bank-btn { 
+            Padding: 10px; 
+            Border-radius: 8px; 
+            Text-align: center; 
+            Text-decoration: none; 
+            Font-weight: 600; 
+            Font-size: 13px; 
+            Color: white; 
+            Display: block; 
+        } 
+ 
+        .bank-sber { background: #21a038; } 
+        .bank-tbank { background: #ffdd2d; color: #000; } 
+        .bank-alfa { background: #ef3124; } 
+        .bank-vtb { background: #002882; } 
+ 
+        /* Features & Footer */ 
+        .features { 
+            Display: grid; 
+            Grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            Gap: 25px; 
+            Margin-top: 60px; 
+            Padding-top: 50px; 
+            Border-top: 1px solid var(--border); 
+        } 
+ 
+        .feature-box { 
+            Background: var(--bg-card); 
+            Padding: 25px; 
+            Border-radius: 12px; 
+            Border: 1px solid var(--border); 
+        } 
+ 
+        .feature-box h3 { 
+            Margin-bottom: 10px; 
+            Color: var(--accent); 
+        } 
+ 
+        Footer { 
+            Background: #0a0b0e; 
+            Border-top: 1px solid var(--border); 
+            Padding: 40px 5%; 
+            Margin-top: 60px; 
+            Text-align: center; 
+            Color: var(--text-muted); 
+            Font-size: 14px; 
+        } 
+ 
+        @media (max-width: 768px) { 
+            Nav { display: none; } 
+            .hero h1 { font-size: 32px; } 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+    <!—Header → 
+    <header> 
+        <a href=»#» class=»logo»>IRON<span>FUEL</span></a> 
+        <nav> 
+            <a href=»#catalog»>Каталог</a> 
+            <a href=»#advantages»>Преимущества</a> 
+            <a href=»#delivery»>Доставка и оплата</a> 
+        </nav> 
+        <div class=»header-actions»> 
+            <button class=»btn btn-outline» id=»authBtn» onclick=»openAuthModal()»>Войти по 
+телефону</button> 
+            <button class=»btn» onclick=»openCartModal()»> 
+                Корзина <span class=»cart-badge» id=»cartCount»>0</span> 
+            </button> 
+        </div> 
+    </header> 
+ 
+    <!—Hero → 
+    <section class=»hero»> 
+        <h1>Максимум силы и прогресса</h1> 
+        <p>Сертифицированное спортивное питание от мировых брендов. Протеины, 
+креатин, аминокислоты и предтренировочные комплексы с быстрой доставкой.</p> 
+        <a href=»#catalog» class=»btn» style=»padding: 14px 32px; font-size: 16px;»>Перейти 
+в каталог</a> 
+    </section> 
+ 
+    <!—Catalog → 
+    <main class=»container» id=»catalog»> 
+        <div class=»section-header»> 
+            <h2>Каталог продукции</h2> 
+            <div class=»categories»> 
+                <button class=»cat-btn active» onclick=»filterProducts('all', this)»>Все 
+товары</button> 
+                <button class=»cat-btn» onclick=»filterProducts('protein', this)»>Протеин</button> 
+                <button class=»cat-btn» onclick=»filterProducts('creatine', 
+this)»>Креатин</button> 
+                <button class=»cat-btn» onclick=»filterProducts('bcaa', 
+this)»>Аминокислоты</button> 
+                <button class=»cat-btn» onclick=»filterProducts('preworkout', 
+this)»>Предтрены</button> 
+                <button class=»cat-btn» onclick=»filterProducts('vitamins', 
+this)»>Витамины</button> 
+            </div> 
+        </div> 
+ 
+        <div class=»products-grid» id=»productsGrid»> 
+            <!—Товары генерируются через JS → 
+        </div> 
+ 
+        <!—Advantages → 
+        <section class=»features» id=»advantages»> 
+            <div class=»feature-box»> 
+                <h3>100% Оригинал</h3> 
+                <p style=»color: var(--text-muted); font-size: 14px;»>Прямые поставки от 
+официальных дистрибьюторов. Каждая банка имеет проверочный код.</p> 
+            </div> 
+            <div class=»feature-box»> 
+                <h3>Быстрая отправка</h3> 
+                <p style=»color: var(--text-muted); font-size: 14px;»>Отправляем заказы СДЭК и 
+Почтой России в день оплаты. Трек-номер сразу после оформления.</p> 
+            </div> 
+            <div class=»feature-box»> 
+                <h3>Удобная оплата</h3> 
+                <p style=»color: var(--text-muted); font-size: 14px;»>Быстрый перевод по номеру 
+карты или моментальный переход в приложение вашего банка.</p> 
+            </div> 
+        </section> 
+    </main> 
+ 
+    <!—Footer → 
+    <footer id=»delivery»> 
+        <p><strong>IRON FUEL — Интернет-магазин спортивного питания</strong></p> 
+        <p style=»margin-top: 8px;»>Все товары являются сертифицированными 
+биологически активными добавками и продуктами спортивного питания.</p> 
+        <p style=»margin-top: 8px;»>© 2026 IRON FUEL. Все права защищены.</p> 
+    </footer> 
+ 
+    <!—Modal: Auth by Phone → 
+    <div class=»modal-overlay» id=»authModal»> 
+        <div class=»modal»> 
+            <button class=»modal-close» onclick=»closeModal('authModal')»>&times;</button> 
+            <div id=»authStep1»> 
+                <h2>Вход в аккаунт</h2> 
+                <p style=»color: var(--text-muted); font-size: 14px; margin-bottom: 20px;»>Введите 
+номер телефона для входа или быстрой регистрации. Мы отправим проверочный 
+код.</p> 
+                <div class=»form-group»> 
+                    <label>Номер телефона</label> 
+                    <input type=»tel» id=»phoneInput» class=»form-control» placeholder=»+7 (999) 
+000-00-00» maxlength=»18»> 
+                </div> 
+                <button class=»btn» style=»width: 100%; justify-content: center;» 
+onclick=»sendSmsCode()»>Получить код</button> 
+            </div> 
+ 
+            <div id=»authStep2» style=»display: none;»> 
+                <h2>Подтверждение номера</h2> 
+                <p style=»color: var(--text-muted); font-size: 14px; margin-bottom: 15px;»>Код 
+отправлен на номер <strong id=»displayPhone» style=»color: 
+white;»></strong>.<br><span style=»color: var(--success); font-size: 12px;»>(Демо-режим: 
+используйте код 1234)</span></p> 
+                <div class=»form-group»> 
+                    <label>Код из СМС</label> 
+                    <input type=»text» id=»smsCodeInput» class=»form-control» placeholder=»1234» 
+maxlength=»4»> 
+                </div> 
+                <button class=»btn» style=»width: 100%; justify-content: center;» 
+onclick=»verifySmsCode()»>Войти</button> 
+            </div> 
+ 
+            <div id=»profileView» style=»display: none;»> 
+                <h2>Личный кабинет</h2> 
+                <p style=»margin-bottom: 15px;»>Ваш телефон: <strong id=»profilePhone» 
+style=»color: var(--accent);»></strong></p> 
+                <div style=»background: var(--bg-dark); padding: 15px; border-radius: 8px; margin
+bottom: 20px;»> 
+                    <h4 style=»margin-bottom: 10px;»>История заказов</h4> 
+                    <div id=»ordersHistory» style=»font-size: 13px; color: var(--text-muted);»>Заказов 
+пока нет</div> 
+                </div> 
+                <button class=»btn btn-outline» style=»width: 100%; justify-content: center;» 
+onclick=»logout()»>Выйти из аккаунта</button> 
+            </div> 
+        </div> 
+    </div> 
+ 
+    <!—Modal: Cart → 
+    <div class=»modal-overlay» id=»cartModal»> 
+        <div class=»modal»> 
+            <button class=»modal-close» onclick=»closeModal('cartModal')»>&times;</button> 
+            <h2>Ваша корзина</h2> 
+            <div id=»cartItemsList»></div> 
+            <div id=»cartFooter» style=»margin-top: 20px; display: none;»> 
+                <div style=»display: flex; justify-content: space-between; font-size: 20px; font
+weight: 800; margin-bottom: 20px;»> 
+                    <span>Итого:</span> 
+                    <span id=»cartTotal»>0 ₽</span> 
+                </div> 
+                <button class=»btn» style=»width: 100%; justify-content: center; padding: 14px;» 
+onclick=»proceedToCheckout()»>Перейти к оплате</button> 
+            </div> 
+        </div> 
+    </div> 
+ 
+    <!—Modal: Payment & Checkout → 
+    <div class=»modal-overlay» id=»checkoutModal»> 
+        <div class=»modal»> 
+            <button class=»modal-close» 
+onclick=»closeModal('checkoutModal')»>&times;</button> 
+            <h2>Оформление и оплата</h2> 
+             
+            <div class=»form-group»> 
+                <label>Адрес доставки (Город, СДЭК / Почта)</label> 
+                <input type=»text» id=»deliveryAddress» class=»form-control» placeholder=»г. 
+Иркутск, ул. Ленина 1, ПВЗ СДЭК»> 
+            </div> 
+ 
+            <div style=»background: var(--bg-dark); padding: 12px 15px; border-radius: 8px; 
+display: flex; justify-content: space-between; align-items: center;»> 
+                <span>Сумма к оплате:</span> 
+                <strong id=»checkoutTotal» style=»font-size: 20px; color: var(--accent);»>0 
+₽</strong> 
+            </div> 
+ 
+            <div class=»payment-methods»> 
+                <!—Способ 1: Перевод по номеру карты → 
+                <div class=»pay-option selected» id=»optCard» 
+onclick=»selectPayMethod('card')»> 
+                    <strong>1. Перевод по номеру карты</strong> 
+                    <p style=»font-size: 13px; color: var(--text-muted); margin-top: 4px;»>Скопируйте 
+номер карты и переведите точную сумму заказа:</p> 
+                    <div class=»card-copy-box»> 
+                        <span class=»card-number» id=»cardNumberText»>2200 1539 9669 
+9816</span> 
+                        <button type=»button» class=»btn» style=»padding: 6px 12px; font-size: 12px;» 
+onclick=»copyCardNumber(event)»>Копировать</button> 
+                    </div> 
+                    <span id=»copyStatus» style=»font-size: 12px; color: var(--success); display: 
+none; margin-top: 5px;»>Номер карты скопирован!</span> 
+                </div> 
+ 
+                <!—Способ 2: Переход в свой банк → 
+                <div class=»pay-option» id=»optBank» onclick=»selectPayMethod('bank')»> 
+                    <strong>2. Перейти в приложение своего банка</strong> 
+                    <p style=»font-size: 13px; color: var(--text-muted); margin-top: 4px;»>Нажмите 
+на ваш банк для быстрого перехода в онлайн-банк:</p> 
+                    <div class=»bank-links»> 
+                        <a href=»https://online.sberbank.ru/» target=»_blank» class=»bank-btn bank
+sber» onclick=»event.stopPropagation()»>СберБанк Онлайн</a> 
+                        <a href=»https://www.tbank.ru/mybank/» target=»_blank» class=»bank-btn 
+bank-tbank» onclick=»event.stopPropagation()»>Т-Банк (Тинькофф)</a> 
+                        <a href=»https://web.alfabank.ru/» target=»_blank» class=»bank-btn bank-alfa» 
+onclick=»event.stopPropagation()»>Альфа-Банк</a> 
+                        <a href=»https://online.vtb.ru/» target=»_blank» class=»bank-btn bank-vtb» 
+onclick=»event.stopPropagation()»>ВТБ Онлайн</a> 
+                    </div> 
+                </div> 
+            </div> 
+ 
+            <button class=»btn» style=»width: 100%; justify-content: center; background: var(-
+success); padding: 14px;» onclick=»confirmOrder()»>Я оплатил заказ</button> 
+        </div> 
+    </div> 
+ 
+    <script> 
+        // База товаров (реалистичные цены на спортпит) 
+        Const products = [ 
+            { 
+                Id: 1, 
+                Category: 'protein', 
+                catName: 'Протеин', 
+                tag: 'Хит продаж', 
+                title: '100% Whey Gold Standard (908 г)', 
+                desc: 'Сывороточный изолят и концентрат. 24 г чистого белка на порцию для 
+быстрого роста мышц.', 
+                price: 4290, 
+                img: 'https://images.unsplash.com/photo-1593095948071
+474c5cc2989d?auto=format&fit=crop&w=600&q=80' 
+            }, 
+            { 
+                Id: 2, 
+                Category: 'creatine', 
+                catName: 'Креатин', 
+                tag: 'Выбор атлетов', 
+                title: 'Creatine Monohydrate 100% (300 г)', 
+                desc: 'Микронизированный моногидрат креатина. Увеличивает силовые 
+показатели и взрывную энергию.', 
+                price: 1450, 
+                img: 'https://images.unsplash.com/photo-1579722820308
+d74e571900a9?auto=format&fit=crop&w=600&q=80' 
+            }, 
+            { 
+                Id: 3, 
+                Category: 'bcaa', 
+                catName: 'Аминокислоты', 
+                tag: 'Восстановление', 
+                title: 'BCAA Xpress 2:1:1 (500 г)', 
+                desc: 'Лейцин, изолейцин и валин в классической пропорции. Защищает 
+мышцы от катаболизма.', 
+                price: 2190, 
+                img: 'https://images.unsplash.com/photo-1584308666744
+24d5c474f2ae?auto=format&fit=crop&w=600&q=80' 
+            }, 
+            { 
+                Id: 4, 
+                Category: 'preworkout', 
+                catName: 'Предтрен', 
+                tag: 'Максимум энергии', 
+                title: 'Psychotic Pre-Workout (220 г)', 
+                desc: 'Мощный предтренировочный комплекс с бета-аланином, цитруллином 
+и кофеином для жесткого пампинга.', 
+                price: 2890, 
+                img: 'https://images.unsplash.com/photo-1517836357463
+d25dfeac3438?auto=format&fit=crop&w=600&q=80' 
+            }, 
+            { 
+                Id: 5, 
+                Category: 'protein', 
+                catName: 'Протеин', 
+                tag: 'Ночной белок', 
+                title: '100% Casein Protein (900 г)', 
+                desc: 'Медленный мицеллярный казеин. Питает мышцы аминокислотами до 8 
+часов во время сна.', 
+                price: 3950, 
+                img: 'https://images.unsplash.com/photo-1546483875
+ad9014c88eba?auto=format&fit=crop&w=600&q=80' 
+            }, 
+            { 
+                Id: 6, 
+                Category: 'vitamins', 
+                catName: 'Витамины', 
+                tag: 'Здоровье', 
+                title: 'Ultra Omega-3 + D3 (90 капсул)', 
+                desc: 'Высокая концентрация EPA и DHA жирных кислот для поддержки 
+сердца, суставов и иммунитета.', 
+                price: 1290, 
+                img: 'https://images.unsplash.com/photo-1550572017
+edd951aa8f72?auto=format&fit=crop&w=600&q=80' 
+            }, 
+            { 
+                Id: 7, 
+                Category: 'preworkout', 
+                catName: 'Предтрен', 
+                tag: 'Пампинг', 
+                title: 'L-Citrulline Malate 2:1 (250 г)', 
+                desc: 'Чистый цитруллин малат для расширения сосудов, выносливости и 
+быстрого вывода молочной кислоты.', 
+                price: 1690, 
+                img: 'https://images.unsplash.com/photo-1534438327276
+14e5300c3a48?auto=format&fit=crop&w=600&q=80' 
+            }, 
+            { 
+                Id: 8, 
+                Category: 'vitamins', 
+                catName: 'Витамины', 
+                tag: 'Тестостерон бустер', 
+                title: 'ZMA + Tribulus Complex (90 капс)', 
+                desc: 'Цинк, магний, витамин B6 и экстракт трибулуса для глубокого сна и 
+естественной выработки гормонов.', 
+                price: 1590, 
+                img: 'https://images.unsplash.com/photo-1584017911766
+d451b3d0e843?auto=format&fit=crop&w=600&q=80' 
+            } 
+        ]; 
+ 
+        Let cart = JSON.parse(localStorage.getItem('ironfuel_cart')) || []; 
+        Let currentUser = JSON.parse(localStorage.getItem('ironfuel_user')) || null; 
+ 
+        // Инициализация 
+        Document.addEventListener('DOMContentLoaded', () => { 
+            renderProducts('all'); 
+            updateCartUI(); 
+            updateAuthUI(); 
+        }); 
+ 
+        // Отрисовка каталога 
+        Function renderProducts(filter) { 
+            Const grid = document.getElementById('productsGrid'); 
+            Grid.innerHTML = ''; 
+ 
+            Const filtered = filter === 'all' ? products : products.filter(p => p.category === filter); 
+ 
+            Filtered.forEach(p => { 
+                Grid.innerHTML += ` 
+                    <div class=»product-card»> 
+                        <div class=»product-img»> 
+                            <span class=»product-tag»>${p.tag}</span> 
+                            <img src=»${p.img}» alt=»${p.title}»> 
+                        </div> 
+                        <div class=»product-info»> 
+                            <div class=»product-cat»>${p.catName}</div> 
+                            <h3 class=»product-title»>${p.title}</h3> 
+                            <p class=»product-desc»>${p.desc}</p> 
+                            <div class=»product-bottom»> 
+                                <span class=»product-price»>${p.price.toLocaleString('ru-RU')} ₽</span> 
+                                <button class=»btn» onclick=»addToCart(${p.id})»>В корзину</button> 
+                            </div> 
+                        </div> 
+                    </div> 
+                `; 
+            }); 
+        } 
+ 
+        Function filterProducts(cat, btn) { 
+            Document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active')); 
+            Btn.classList.add('active'); 
+            renderProducts(cat); 
+        } 
+ 
+        // Корзина 
+        Function addToCart(id) { 
+            Const existing = cart.find(item => item.id === id); 
+            If (existing) { 
+                Existing.qty++; 
+            } else { 
+                Const product = products.find(p => p.id === id); 
+                Cart.push({ …product, qty: 1 }); 
+            } 
+            saveCart(); 
+            updateCartUI(); 
+        } 
+ 
+        Function changeQty(id, delta) { 
+            Const item = cart.find(i => i.id === id); 
+            If (!item) return; 
+            Item.qty += delta; 
+            If (item.qty <= 0) { 
+                Cart = cart.filter(i => i.id !== id); 
+            } 
+            saveCart(); 
+            updateCartUI(); 
+            renderCartItems(); 
+        } 
+ 
+        Function saveCart() { 
+            localStorage.setItem('ironfuel_cart', JSON.stringify(cart)); 
+        } 
+ 
+        Function updateCartUI() { 
+            Const count = cart.reduce((sum, item) => sum + item.qty, 0); 
+            Document.getElementById('cartCount').innerText = count; 
+        } 
+ 
+        Function openCartModal() { 
+            renderCartItems(); 
+            document.getElementById('cartModal').classList.add('active'); 
+        } 
+ 
+        Function renderCartItems() { 
+            Const list = document.getElementById('cartItemsList'); 
+            Const footer = document.getElementById('cartFooter'); 
+ 
+            If (cart.length === 0) { 
+                List.innerHTML = '<p style=»color: var(--text-muted); text-align: center; padding: 
+30px 0;»>Корзина пуста</p>'; 
+                Footer.style.display = 'none'; 
+                Return; 
+            } 
+ 
+            List.innerHTML = ''; 
+            Let total = 0; 
+ 
+            Cart.forEach(item => { 
+                Total += item.price * item.qty; 
+                List.innerHTML += ` 
+                    <div class=»cart-item»> 
+                        <div class=»cart-item-info»> 
+                            <h4>${item.title}</h4> 
+                            <span>${item.price.toLocaleString('ru-RU')} ₽ × ${item.qty} шт.</span> 
+                        </div> 
+                        <div class=»qty-controls»> 
+                            <button class=»qty-btn» onclick=»changeQty(${item.id}, -1)»>-</button> 
+                            <span>${item.qty}</span> 
+                            <button class=»qty-btn» onclick=»changeQty(${item.id}, 1)»>+</button> 
+                        </div> 
+                    </div> 
+                `; 
+            }); 
+ 
+            Document.getElementById('cartTotal').innerText = total.toLocaleString('ru-RU') + ' ₽'; 
+            Footer.style.display = 'block'; 
+        } 
+ 
+        // Авторизация по телефону 
+        Document.getElementById('phoneInput').addEventListener('input', function € { 
+            Let x = e.target.value.replace(/\D/g, 
+'').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/); 
+            If (!x[2]) { 
+                e.target.value = x[1] ? '+7 ' : ''; 
+            } else { 
+                e.target.value = '+7 (' + x[2] + (x[3] ? ') ' + x[3] : '') + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : 
+''); 
+            } 
+        }); 
+ 
+        Function openAuthModal() { 
+            Document.getElementById('authModal').classList.add('active'); 
+            If (currentUser) { 
+                Document.getElementById('authStep1').style.display = 'none'; 
+                Document.getElementById('authStep2').style.display = 'none'; 
+                Document.getElementById('profileView').style.display = 'block'; 
+                Document.getElementById('profilePhone').innerText = currentUser.phone; 
+                renderOrders(); 
+            } else { 
+                Document.getElementById('authStep1').style.display = 'block'; 
+                Document.getElementById('authStep2').style.display = 'none'; 
+                Document.getElementById('profileView').style.display = 'none'; 
+            } 
+        } 
+ 
+        Function sendSmsCode() { 
+            Const phone = document.getElementById('phoneInput').value; 
+            If (phone.length < 16) { 
+                Alert('Пожалуйста, введите корректный номер телефона'); 
+                Return; 
+            } 
+            Document.getElementById('displayPhone').innerText = phone; 
+            Document.getElementById('authStep1').style.display = 'none'; 
+            Document.getElementById('authStep2').style.display = 'block'; 
+        } 
+ 
+        Function verifySmsCode() { 
+            Const code = document.getElementById('smsCodeInput').value; 
+            Const phone = document.getElementById('displayPhone').innerText; 
+ 
+            If (code === '1234') { 
+                currentUser = { phone: phone, orders: [] }; 
+                const savedUsers = JSON.parse(localStorage.getItem('ironfuel_users')) || {}; 
+                if (savedUsers[phone]) { 
+                    currentUser = savedUsers[phone]; 
+                } else { 
+                    savedUsers[phone] = currentUser; 
+                    localStorage.setItem('ironfuel_users', JSON.stringify(savedUsers)); 
+                } 
+                localStorage.setItem('ironfuel_user', JSON.stringify(currentUser)); 
+                updateAuthUI(); 
+                openAuthModal(); 
+            } else { 
+                Alert('Неверный код! Введите 1234'); 
+            } 
+        } 
+ 
+        Function updateAuthUI() { 
+            Const btn = document.getElementById('authBtn'); 
+            If (currentUser) { 
+                Btn.innerText = currentUser.phone; 
+            } else { 
+                Btn.innerText = 'Войти по телефону'; 
+            } 
+        } 
+ 
+        Function logout() { 
+            currentUser = null; 
+            localStorage.removeItem('ironfuel_user'); 
+            updateAuthUI(); 
+            closeModal('authModal'); 
+        } 
+ 
+        // Оформление и оплата 
+        Function proceedToCheckout() { 
+            closeModal('cartModal'); 
+            if (!currentUser) { 
+                alert('Для оформления заказа войдите в аккаунт по номеру телефона'); 
+                openAuthModal(); 
+                return; 
+            } 
+            Const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0); 
+            Document.getElementById('checkoutTotal').innerText = total.toLocaleString('ru-RU') + 
+' ₽'; 
+            Document.getElementById('checkoutModal').classList.add('active'); 
+        } 
+ 
+        Function selectPayMethod(method) { 
+            Document.getElementById('optCard').classList.remove('selected'); 
+            Document.getElementById('optBank').classList.remove('selected'); 
+            If (method === 'card') { 
+                Document.getElementById('optCard').classList.add('selected'); 
+            } else { 
+                Document.getElementById('optBank').classList.add('selected'); 
+            } 
+        } 
+ 
+        Function copyCardNumber€ { 
+            e.stopPropagation(); 
+            navigator.clipboard.writeText('2200153996699816'); 
+            const status = document.getElementById('copyStatus'); 
+            status.style.display = 'block'; 
+            setTimeout(() => status.style.display = 'none', 3000); 
+        } 
+ 
+        Function confirmOrder() { 
+            Const address = document.getElementById('deliveryAddress').value.trim(); 
+            If (!address) { 
+                Alert('Укажите адрес доставки'); 
+                Return; 
+            } 
+ 
+            Const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0); 
+            Const order = { 
+                Id: Math.floor(100000 + Math.random() * 900000), 
+                Date: new Date().toLocaleDateString('ru-RU'), 
+                Total: total, 
+                Address: address, 
+                Status: 'Ожидает проверки оплаты' 
+            }; 
+ 
+            currentUser.orders.unshift(order); 
+            localStorage.setItem('ironfuel_user', JSON.stringify(currentUser)); 
+ 
+            const savedUsers = JSON.parse(localStorage.getItem('ironfuel_users')) || {}; 
+            savedUsers[currentUser.phone] = currentUser; 
+            localStorage.setItem('ironfuel_users', JSON.stringify(savedUsers)); 
+ 
+            cart = []; 
+            saveCart(); 
+            updateCartUI(); 
+            closeModal('checkoutModal'); 
+            alert(`Заказ №${order.id} успешно создан! После подтверждения перевода мы 
+отправим посылку.`); 
+        } 
+ 
+        Function renderOrders() { 
+            Const container = document.getElementById('ordersHistory'); 
+            If (!currentUser || !currentUser.orders.length) { 
+                Container.innerHTML = 'Заказов пока нет'; 
+                Return; 
+            } 
+            Container.innerHTML = currentUser.orders.map(o => ` 
+                <div style=»border-bottom: 1px solid var(--border); padding: 8px 0;»> 
+                    <div style=»color: white; font-weight: 600;»>Заказ №${o.id} от ${o.date} — 
+${o.total.toLocaleString('ru-RU')} ₽</div> 
+                    <div>Адрес: ${o.address}</div> 
+                    <div style=»color: var(--success);»>${o.status}</div> 
+                </div> 
+            `).join(''); 
+        } 
+ 
+        Function closeModal(id) { 
+            Document.getElementById(id).classList.remove('active'); 
+        } 
+</script> 
+</body> 
+</html> 
